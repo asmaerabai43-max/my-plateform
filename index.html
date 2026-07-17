@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTC Link — À propos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0c334e;
+    --navy-light:#1C3A57;
+    --amber:#e4b314;
+    --amber-dark:#d8ae7b;
+    --cream:#FAF7F1;
+    --ink:#1A2430;
+    --slate:#5C7085;
+    --line:#DDE3E8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:20px;
+    height:1px;
+    background:var(--amber-dark);
+    display:inline-block;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* corner brackets — blueprint / measurement motif */
+  .bracketed{
+    position:relative;
+  }
+  .bracketed::before,
+  .bracketed::after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    border:2px solid var(--amber);
+    opacity:0.6;
+  }
+  .bracketed::before{
+    top:-1px; left:-1px;
+    border-right:none; border-bottom:none;
+  }
+  .bracketed::after{
+    bottom:-1px; right:-1px;
+    border-left:none; border-top:none;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,247,241,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--navy);
+  }
+  .logo .pin{
+    width:22px; height:22px;
+  }
+  .logo span.link{color:var(--amber-dark);}
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--navy-light);
+  }
+  .navlinks a{
+    position:relative;
+    padding:4px 0;
+  }
+  .navlinks a::after{
+    content:"";
+    position:absolute;
+    bottom:0; left:0;
+    width:0%;
+    height:2px;
+    background:var(--amber);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--navy);
+    color:var(--cream);
+    padding:10px 20px;
+    border-radius:3px;
+    font-size:0.88rem;
+    font-weight:600;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  @media (max-width:800px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 32px 80px;
+    position:relative;
+  }
+  .hero-grid{
+    max-width:1120px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.06;
+    margin:20px 0 24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--amber-dark);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    color:var(--slate);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--navy);
+    padding:14px 26px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:0.95rem;
+    box-shadow:0 6px 18px rgba(242,167,60,0.35);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    padding:14px 24px;
+    border:1px solid var(--navy);
+    border-radius:3px;
+    font-weight:500;
+    font-size:0.95rem;
+    color:var(--navy);
+  }
+
+  /* signature visual: matching diagram */
+  .match-panel{
+    background:var(--navy);
+    border-radius:6px;
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    min-height:340px;
+  }
+  .match-panel .grid-lines{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .match-svg{position:relative; width:100%; height:280px;}
+  .match-label{
+    position:relative;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:#9FB4C7;
+    text-align:center;
+    margin-top:10px;
+    letter-spacing:0.06em;
+  }
+  .pulse{
+    animation:pulse 2.4s ease-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulse{
+    0%{opacity:0.85; transform:scale(0.3);}
+    70%{opacity:0;}
+    100%{opacity:0; transform:scale(1);}
+  }
+  .dash{
+    stroke-dasharray:6 6;
+    animation:dashmove 1.6s linear infinite;
+  }
+  @keyframes dashmove{ to{ stroke-dashoffset:-24; } }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem,2.6vw,2.3rem);
+    margin-top:14px;
+  }
+  .section-head p{color:var(--slate); margin-top:16px; font-size:1.02rem;}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{
+    background:var(--navy);
+    color:var(--cream);
+  }
+  .problem .eyebrow{color:var(--amber);}
+  .problem .eyebrow::before{background:var(--amber);}
+  .problem h2{color:var(--cream);}
+  .problem-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .problem-card{
+    background:var(--navy-light);
+    border-radius:6px;
+    padding:32px;
+    border-top:3px solid var(--amber);
+  }
+  .problem-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--amber);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .problem-card h3{
+    color:var(--cream);
+    font-size:1.25rem;
+    margin:12px 0 10px;
+  }
+  .problem-card p{color:#B9C7D4; font-size:0.95rem;}
+  @media (max-width:760px){ .problem-grid{grid-template-columns:1fr;} }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .step{
+    padding:36px 28px 36px 0;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .step:last-child{border-right:none;}
+  .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--amber-dark);
+    font-weight:500;
+  }
+  .step h3{
+    font-size:1.2rem;
+    margin:12px 0 10px;
+  }
+  .step p{color:var(--slate); font-size:0.94rem;}
+  @media (max-width:800px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none; border-bottom:1px solid var(--line); padding:28px 0;}
+  }
+
+  /* ---------- FEATURES ---------- */
+  .features-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .feature{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:30px;
+    position:relative;
+  }
+  .feature .icon{
+    width:40px; height:40px;
+    border-radius:50%;
+    background:rgba(242,167,60,0.14);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .feature h3{font-size:1.1rem; margin-bottom:8px;}
+  .feature p{color:var(--slate); font-size:0.93rem;}
+  @media (max-width:760px){ .features-grid{grid-template-columns:1fr;} }
+
+  /* ---------- IMPACT ---------- */
+  .impact{
+    background:var(--cream);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .impact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+  }
+  .impact-stat .num{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .impact-stat .num span{color:var(--amber-dark);}
+  .impact-stat p{
+    margin-top:8px;
+    color:var(--slate);
+    font-size:0.92rem;
+    max-width:240px;
+  }
+  @media (max-width:760px){ .impact-grid{grid-template-columns:1fr; gap:32px;} }
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{
+    text-align:center;
+    padding:100px 32px;
+  }
+  .cta h2{font-size:clamp(1.8rem,3vw,2.6rem); max-width:640px; margin:0 auto 18px;}
+  .cta p{color:var(--slate); max-width:480px; margin:0 auto 36px;}
+
+  footer{
+    background:var(--navy);
+    color:#9FB4C7;
+    padding:48px 32px 28px;
+  }
+  .footer-wrap{
+    max-width:1120px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .footer-brand{
+    font-family:'Fraunces', serif;
+    color:var(--cream);
+    font-size:1.15rem;
+    font-weight:600;
+  }
+  .footer-tagline{
+    font-size:0.85rem;
+    margin-top:8px;
+    max-width:280px;
+  }
+  .footer-tagline .amber{color:var(--amber);}
+  .footer-bottom{
+    max-width:1120px;
+    margin:36px auto 0;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .match-panel{order:-1;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg class="pin" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8z" fill="#F2A73C"/>
+        <circle cx="12" cy="10" r="4.2" fill="#0E2740"/>
+      </svg>
+      RTC <span class="link">Link</span>
+    </div>
+    <div class="navlinks">
+      <a href="#probleme">Le problème</a>
+      <a href="#solution">La solution</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="#impact">Impact</a>
+    </div>
+    <a class="nav-cta" href="#cta">Rejoindre RTC Link</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">À propos de la plateforme</div>
+      <h1>Le bon artisan, <em>au bon endroit</em>, au bon moment.</h1>
+      <p class="lead">
+        RTC Link met en relation les artisans qualifiés et les clients qui ont besoin de leurs services,
+        instantanément et selon la localisation. Fini les recherches interminables : la bonne personne,
+        au bon moment, à portée de clic.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#fonctionnement">Voir comment ça marche</a>
+        <a class="btn-ghost" href="#probleme">Comprendre le problème</a>
+      </div>
+    </div>
+
+    <div class="match-panel bracketed">
+      <div class="grid-lines"></div>
+      <svg class="match-svg" viewBox="0 0 320 260" fill="none">
+        <!-- artisan pin -->
+        <g>
+          <circle cx="80" cy="90" r="26" fill="none" stroke="#F2A73C" stroke-width="1.4" opacity="0.5" class="pulse"/>
+          <path d="M80 60c-13 0-24 10-24 23 0 17 24 43 24 43s24-26 24-43c0-13-11-23-24-23z" fill="#F2A73C"/>
+          <circle cx="80" cy="83" r="9" fill="#0E2740"/>
+        </g>
+        <!-- client pin -->
+        <g>
+          <path d="M240 130c-13 0-24 10-24 23 0 17 24 43 24 43s24-26 24-43c0-13-11-23-24-23z" fill="#FAF7F1"/>
+          <circle cx="240" cy="153" r="9" fill="#0E2740"/>
+        </g>
+        <!-- connecting route -->
+        <path d="M92 100 C150 60, 190 190, 228 150" stroke="#F2A73C" stroke-width="2" fill="none" class="dash" opacity="0.8"/>
+        <!-- labels -->
+        <text x="80" y="150" text-anchor="middle" fill="#9FB4C7" font-family="IBM Plex Mono, monospace" font-size="10">ARTISAN</text>
+        <text x="240" y="200" text-anchor="middle" fill="#9FB4C7" font-family="IBM Plex Mono, monospace" font-size="10">CLIENT</text>
+      </svg>
+      <div class="match-label">MISE EN RELATION PAR LOCALISATION &amp; SERVICE</div>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="probleme">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Le constat</div>
+      <h2>Deux problèmes, une seule plateforme.</h2>
+      <p>D'un côté des artisans compétents qui peinent à se faire connaître. De l'autre, des clients qui perdent
+      du temps à chercher quelqu'un de fiable. RTC Link a été pensé pour résoudre les deux à la fois.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="tag">Côté artisan</div>
+        <h3>Trouver des clients reste difficile</h3>
+        <p>Beaucoup d'artisans qualifiés manquent de visibilité et dépendent du bouche-à-oreille, ce qui limite
+        leur activité et leurs revenus malgré leur savoir-faire.</p>
+      </div>
+      <div class="problem-card">
+        <div class="tag">Côté client</div>
+        <h3>Trouver un artisan de confiance prend du temps</h3>
+        <p>Sans repères fiables, les clients ont du mal à identifier rapidement un professionnel qualifié,
+        disponible et proche de chez eux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">La solution</div>
+      <h2>Une mise en relation simple, rapide et fiable.</h2>
+      <p>RTC Link connecte artisans et clients selon la localisation et le type de service recherché, avec un
+      système d'évaluation et de communication intégré pour instaurer la confiance à chaque étape.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature bracketed">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8z" stroke="#D98826" stroke-width="1.6"/><circle cx="12" cy="10" r="3" stroke="#D98826" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Recherche géolocalisée</h3>
+        <p>Le client saisit son besoin et sa localisation ; RTC Link propose les artisans disponibles les plus proches.</p>
+      </div>
+      <div class="feature bracketed">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 17l-5.5 3 1.5-6-5-4.3 6.5-.5L12 3l2.5 6.2 6.5.5-5 4.3 1.5 6z" stroke="#D98826" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Évaluations vérifiées</h3>
+        <p>Chaque intervention peut être notée et commentée, pour construire une réputation fondée sur la confiance.</p>
+      </div>
+      <div class="feature bracketed">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5z" stroke="#D98826" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Messagerie intégrée</h3>
+        <p>Artisans et clients échangent directement sur la plateforme pour cadrer la demande avant l'intervention.</p>
+      </div>
+      <div class="feature bracketed">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="#D98826" stroke-width="1.6"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="#D98826" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Catégories de métiers</h3>
+        <p>Plomberie, électricité, menuiserie, peinture... chaque service est clairement identifié et filtrable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Fonctionnement</div>
+      <h2>Du besoin à l'intervention, en trois étapes.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01 — Rechercher</div>
+        <h3>Décrire son besoin</h3>
+        <p>Le client indique le service recherché et sa localisation. La plateforme identifie les artisans correspondants à proximité.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02 — Échanger</div>
+        <h3>Comparer et discuter</h3>
+        <p>Profils, avis et disponibilités s'affichent côte à côte. Le client échange directement avec l'artisan via la messagerie.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03 — Évaluer</div>
+        <h3>Réserver et noter</h3>
+        <p>Une fois l'intervention réalisée, le client laisse une évaluation qui renforce la fiabilité du profil de l'artisan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Notre mission</div>
+      <h2>Plus qu'une mise en relation, un impact concret.</h2>
+      <p>En rapprochant l'offre et la demande de services artisanaux, RTC Link soutient l'emploi local et rend
+      les services du quotidien plus accessibles.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-stat">
+        <div class="num">+<span>Emploi</span></div>
+        <p>Des artisans plus visibles, donc plus sollicités et mieux rémunérés.</p>
+      </div>
+      <div class="impact-stat">
+        <div class="num">+<span>Accès</span></div>
+        <p>Des clients qui trouvent rapidement un professionnel qualifié, où qu'ils soient.</p>
+      </div>
+      <div class="impact-stat">
+        <div class="num">+<span>Confiance</span></div>
+        <p>Un système d'évaluation qui garantit un service fiable et transparent pour tous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="eyebrow" style="justify-content:center;">Rejoignez le mouvement</div>
+  <h2>Artisan ou client, votre place est sur RTC Link.</h2>
+  <p>Inscrivez-vous dès aujourd'hui pour trouver — ou proposer — le bon service, au bon endroit, au bon moment.</p>
+  <div class="hero-actions" style="justify-content:center;">
+    <a class="btn-primary" href="#">Je suis artisan</a>
+    <a class="btn-ghost" href="#">Je cherche un artisan</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-wrap">
+    <div>
+      <div class="footer-brand">RTC Link</div>
+      <div class="footer-tagline">Le <span class="amber">bon artisan</span>, au <span class="amber">bon endroit</span>, au bon moment.</div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 RTC LINK — TOUS DROITS RÉSERVÉS</div>
+</footer>
+
+</body>
+</html>
